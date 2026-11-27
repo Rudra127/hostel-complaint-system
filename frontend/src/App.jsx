@@ -20,15 +20,15 @@ function Home() {
   }
 
   return (
-    <div className="page">
-      <div className="card" style={{ maxWidth: "500px", margin: "3rem auto", textAlign: "center" }}>
+    <div className="public-page home-page">
+      <main className="card home-card">
         <h1>Smart Hostel Complaint Management System</h1>
         <p>Report hostel issues online, track resolution status, and get things fixed faster.</p>
-        <div style={{ marginTop: "1.5rem" }}>
-          <Link to="/login"><button>Login</button></Link>
-          <Link to="/register" style={{ marginLeft: "1rem" }}><button>Register</button></Link>
+        <div className="home-actions">
+          <Link to="/login" className="button">Login</Link>
+          <Link to="/register" className="button button-secondary">Register</Link>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

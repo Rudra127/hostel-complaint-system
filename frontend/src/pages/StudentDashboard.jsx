@@ -74,12 +74,16 @@ export default function StudentDashboard() {
   }
 
   return (
-    <div className="page">
+    <div className="page student-page">
       <div className="header-row">
-        <h2>Student Dashboard</h2>
-        <p>Welcome, {user.name} (Room {user.roomNo || "—"})</p>
-        <Link to="/profile">My Profile</Link>
-        <button onClick={logout} style={{ marginLeft: "1rem" }}>Logout</button>
+        <div>
+          <h2>Student Dashboard</h2>
+          <p>Welcome, {user.name} (Room {user.roomNo || "—"})</p>
+        </div>
+        <div className="header-actions">
+          <Link to="/profile">My Profile</Link>
+          <button onClick={logout}>Logout</button>
+        </div>
       </div>
 
       <div className="card">
@@ -97,14 +101,14 @@ export default function StudentDashboard() {
           <div>
             <label>Title</label>
             <input name="title" value={form.title} onChange={handleChange} required />
-            <div style={{ fontSize: "0.8rem", color: "#777" }}>3–150 characters</div>
+            <div className="field-hint">3–150 characters</div>
             {fieldErrors.title && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.title}</p>}
           </div>
 
           <div>
             <label>Description</label>
             <textarea name="description" value={form.description} onChange={handleChange} required />
-            <div style={{ fontSize: "0.8rem", color: "#777" }}>
+            <div className="field-hint">
               At least 10 characters (currently {form.description.length})
             </div>
             {fieldErrors.description && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.description}</p>}
@@ -127,11 +131,13 @@ export default function StudentDashboard() {
         {loadingList && <p>Loading...</p>}
         {listError && <p className="error-text">{listError}</p>}
         {!loadingList && complaints.length === 0 && <p>No complaints yet.</p>}
-        <ul>
+        <ul className="complaint-list">
           {complaints.map((c) => (
             <li key={c.id}>
-              <strong>{c.title}</strong> [{c.category}] — {c.status}
-              <br />
+              <div className="complaint-heading">
+                <strong>{c.title}</strong>
+                <span>[{c.category}] — <span className="status" data-status={c.status}>{c.status}</span></span>
+              </div>
               {c.description}
               {c.photoUrl && (
                 <div>

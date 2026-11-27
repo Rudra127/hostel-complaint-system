@@ -35,8 +35,8 @@ export default function Login() {
   }
 
   return (
-    <div className="page">
-      <div className="card" style={{ maxWidth: "400px", margin: "2rem auto" }}>
+    <div className="public-page">
+      <main className="card auth-card">
         <h2>Login</h2>
         <form onSubmit={handleSubmit}>
           <div>
@@ -62,7 +62,7 @@ export default function Login() {
             {submitting ? "Logging in..." : "Login"}
           </button>
         </form>
-      </div>
+      </main>
     </div>
   );
 }

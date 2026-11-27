@@ -33,8 +33,8 @@ export default function Register() {
   }
 
   return (
-    <div className="page">
-     <div className="card" style={{ maxWidth: "400px", margin: "2rem auto" }}>
+    <div className="public-page">
+     <main className="card auth-card">
       <h2>Register (Student)</h2>
       <form onSubmit={handleSubmit}>
         <div>
@@ -65,7 +65,7 @@ export default function Register() {
       <p>
         Already have an account? <Link to="/login">Login</Link>
       </p>
-    </div>
+    </main>
   </div>
   );
 }

@@ -120,10 +120,12 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="page">
+    <div className="page admin-page">
       <div className="header-row">
-        <h2>Admin Dashboard</h2>
-        <p>Welcome, {user.name}</p>
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Welcome, {user.name}</p>
+        </div>
         <button onClick={logout}>Logout</button>
       </div>
 
@@ -131,7 +133,7 @@ export default function AdminDashboard() {
         <StatsView />
       </div>
 
-      <div className="card">
+      <div className="card account-card">
         <h3>Create Admin/Worker Account</h3>
         <form onSubmit={handleCreateUser}>
           <div>
@@ -165,19 +167,19 @@ export default function AdminDashboard() {
         </form>
       </div>
 
-      <div className="card">
+      <div className="card admin-complaints">
         <h3>All Complaints</h3>
-        <div>
-          <label>Status: </label>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <div className="complaint-filters">
+          <label htmlFor="status-filter">Status: </label>
+          <select id="status-filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="">All</option>
             {STATUSES.map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
 
-          <label style={{ marginLeft: "1rem" }}>Category: </label>
-          <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+          <label htmlFor="category-filter">Category: </label>
+          <select id="category-filter" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
             <option value="">All</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -190,7 +192,8 @@ export default function AdminDashboard() {
         {actionError && <p className="error-text">{actionError}</p>}
         {!loading && complaints.length === 0 && <p>No complaints found.</p>}
 
-        <table border="1" cellPadding="6" style={{ marginTop: "1rem", borderCollapse: "collapse" }}>
+        <div className="table-scroll" role="region" aria-label="All Complaints" tabIndex={0}>
+        <table>
           <thead>
             <tr>
               <th>ID</th>
@@ -214,7 +217,7 @@ export default function AdminDashboard() {
                 <td>{c.category}</td>
                 <td>{c.student?.name}</td>
                 <td>{c.student?.roomNo || "—"}</td>
-                <td>{c.status}</td>
+                <td><span className="status" data-status={c.status}>{c.status}</span></td>
                 <td>{c.worker?.name || "—"}</td>
                 <td>
                   {c.status === "AWAITING_APPROVAL" && c.proofPhotoUrl ? (
@@ -253,6 +256,7 @@ export default function AdminDashboard() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

@@ -69,10 +69,14 @@ export default function Profile() {
   if (error) return <p className="error-text">{error}</p>;
 
   return (
-    <div className="page">
-      <h2>My Profile</h2>
-      <Link to="/student">← Back to dashboard</Link>
-      <button onClick={logout} style={{ marginLeft: "1rem" }}>Logout</button>
+    <div className="page profile-page">
+      <div className="header-row">
+        <h2>My Profile</h2>
+        <div className="header-actions">
+          <Link to="/student">← Back to dashboard</Link>
+          <button onClick={logout}>Logout</button>
+        </div>
+      </div>
 
       <div className="card">
         <p>Email: {profile.email} (cannot be changed)</p>
@@ -81,19 +85,19 @@ export default function Profile() {
           <div>
             <label>Name</label>
             <input name="name" value={form.name} onChange={handleChange} required />
-            <div style={{ fontSize: "0.8rem", color: "#777" }}>Letters and spaces only, under 50 characters</div>
+            <div className="field-hint">Letters and spaces only, under 50 characters</div>
             {fieldErrors.name && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.name}</p>}
           </div>
           <div>
             <label>Phone</label>
             <input name="phone" value={form.phone} onChange={handleChange} />
-            <div style={{ fontSize: "0.8rem", color: "#777" }}>10 digits, no spaces or symbols</div>
+            <div className="field-hint">10 digits, no spaces or symbols</div>
             {fieldErrors.phone && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.phone}</p>}
           </div>
           <div>
             <label>Room No</label>
             <input name="roomNo" value={form.roomNo} onChange={handleChange} />
-            <div style={{ fontSize: "0.8rem", color: "#777" }}>One letter + 3 digits, e.g. A303</div>
+            <div className="field-hint">One letter + 3 digits, e.g. A303</div>
             {fieldErrors.roomNo && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.roomNo}</p>}
           </div>
           {saveError && <p className="error-text">{saveError}</p>}

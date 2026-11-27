@@ -76,27 +76,15 @@ export default function WorkerDashboard() {
   return (
     <div className="page">
       {toast && (
-        <div
-          style={{
-            position: "fixed",
-            top: "1rem",
-            right: "1rem",
-            background: "#b00020",
-            color: "white",
-            padding: "0.75rem 1rem",
-            borderRadius: "6px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
-            zIndex: 1000,
-          }}
-        >
+        <div className="toast">
           {toast}
         </div>
       )}
 
       <div className="header-row">
         <div>
-          <h2 style={{ margin: 0 }}>Worker Dashboard</h2>
-          <p style={{ margin: 0, color: "#666" }}>Welcome, {user.name}</p>
+          <h2>Worker Dashboard</h2>
+          <p>Welcome, {user.name}</p>
         </div>
         <button onClick={logout}>Logout</button>
       </div>
@@ -108,12 +96,12 @@ export default function WorkerDashboard() {
         {actionError && <p className="error-text">{actionError}</p>}
         {!loading && complaints.length === 0 && <p>No complaints assigned to you.</p>}
 
-        <ul>
+        <ul className="complaint-list">
           {complaints.map((c) => (
             <li key={c.id}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <strong style={{ fontSize: "1.05rem" }}>{c.title}</strong>
-                <span style={{ fontSize: "0.8rem", color: "#666" }}>[{c.category}] — {c.status}</span>
+              <div className="complaint-heading">
+                <strong>{c.title}</strong>
+                <span>[{c.category}] — <span className="status" data-status={c.status}>{c.status}</span></span>
               </div>
 
               {c.rejected && (
@@ -134,19 +122,19 @@ export default function WorkerDashboard() {
               )}
 
               {c.status === "AWAITING_APPROVAL" && (
-                <p style={{ fontSize: "0.85rem", color: "#a67c00" }}>
+                <p className="approval-note">
                   Waiting for admin approval — proof photo submitted.
                 </p>
               )}
 
               {(c.status === "ASSIGNED" || c.status === "IN_PROGRESS") && (
-                <div style={{ marginTop: "0.5rem" }}>
+                <div className="complaint-actions">
                   <input
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleFileChange(c.id, e.target.files[0])}
                   />
-                  <button onClick={() => handleComplete(c.id)} style={{ marginLeft: "0.5rem" }}>
+                  <button onClick={() => handleComplete(c.id)}>
                     Mark Completed
                   </button>
                 </div>

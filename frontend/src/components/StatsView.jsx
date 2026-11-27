@@ -25,11 +25,11 @@ export default function StatsView() {
   if (!stats) return <p>Loading stats...</p>;
 
   return (
-    <div>
+    <div className="stats">
       <h3>Stats</h3>
-      <p>Total complaints: {stats.total}</p>
+      <p className="stats-total">Total complaints: {stats.total}</p>
 
-      <div style={{ display: "flex", gap: "3rem" }}>
+      <div className="stats-breakdown">
         <div>
           <strong>By Status</strong>
           <ul>

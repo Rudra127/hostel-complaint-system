@@ -26,7 +26,7 @@ export default function Register() {
       await api.post("/auth/register", { ...form, role: "STUDENT" });
       navigate("/login");
     } catch (err) {
-      setError(err.response?.data?.error || "Registration failed");
+      setError(err.response?.data?.error || "Couldn’t create your account. Try again.");
     } finally {
       setSubmitting(false);
     }
@@ -35,14 +35,14 @@ export default function Register() {
   return (
     <div className="public-page">
      <main className="card auth-card">
-      <h2>Register (Student)</h2>
+      <h2>Create a student account</h2>
       <form onSubmit={handleSubmit}>
         <div>
-          <label>Name</label>
+          <label>Full name</label>
           <input name="name" value={form.name} onChange={handleChange} required />
         </div>
         <div>
-          <label>Email</label>
+          <label>Email address</label>
           <input type="email" name="email" value={form.email} onChange={handleChange} required />
         </div>
         <div>
@@ -50,20 +50,20 @@ export default function Register() {
           <input type="password" name="password" value={form.password} onChange={handleChange} required />
         </div>
         <div>
-          <label>Room No</label>
+          <label>Room number</label>
           <input name="roomNo" value={form.roomNo} onChange={handleChange} />
         </div>
         <div>
-          <label>Phone</label>
+          <label>Phone number</label>
           <input name="phone" value={form.phone} onChange={handleChange} />
         </div>
         {error && <p className="error-text">{error}</p>}
         <button type="submit" disabled={submitting}>
-          {submitting ? "Registering..." : "Register"}
+          {submitting ? "Creating account…" : "Create account"}
         </button>
       </form>
       <p>
-        Already have an account? <Link to="/login">Login</Link>
+        Already registered? <Link to="/login">Sign in</Link>
       </p>
     </main>
   </div>

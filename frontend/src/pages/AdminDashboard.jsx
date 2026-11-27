@@ -123,10 +123,10 @@ export default function AdminDashboard() {
     <div className="page admin-page">
       <div className="header-row">
         <div>
-          <h2>Admin Dashboard</h2>
-          <p>Welcome, {user.name}</p>
+          <h2>Manage hostel complaints</h2>
+          <p>Signed in as {user.name}</p>
         </div>
-        <button onClick={logout}>Logout</button>
+        <button onClick={logout}>Log out</button>
       </div>
 
       <div className="card">
@@ -134,7 +134,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="card account-card">
-        <h3>Create Admin/Worker Account</h3>
+        <h3>Add a staff account</h3>
         <form onSubmit={handleCreateUser}>
           <div>
             <label>Name</label>
@@ -156,19 +156,19 @@ export default function AdminDashboard() {
             </select>
           </div>
           <div>
-            <label>Phone</label>
+            <label>Phone number</label>
             <input name="phone" value={newUser.phone} onChange={handleNewUserChange} />
           </div>
           {createUserError && <p className="error-text">{createUserError}</p>}
           {createUserSuccess && <p className="success-text">{createUserSuccess}</p>}
           <button type="submit" disabled={creatingUser}>
-            {creatingUser ? "Creating..." : "Create Account"}
+            {creatingUser ? "Creating…" : "Create account"}
           </button>
         </form>
       </div>
 
       <div className="card admin-complaints">
-        <h3>All Complaints</h3>
+        <h3>All complaints</h3>
         <div className="complaint-filters">
           <label htmlFor="status-filter">Status: </label>
           <select id="status-filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
@@ -190,23 +190,23 @@ export default function AdminDashboard() {
         {loading && <p>Loading...</p>}
         {error && <p className="error-text">{error}</p>}
         {actionError && <p className="error-text">{actionError}</p>}
-        {!loading && complaints.length === 0 && <p>No complaints found.</p>}
+        {!loading && complaints.length === 0 && <p>No complaints match these filters.</p>}
 
-        <div className="table-scroll" role="region" aria-label="All Complaints" tabIndex={0}>
+        <div className="table-scroll" role="region" aria-label="All complaints" tabIndex={0}>
         <table>
           <thead>
             <tr>
               <th>ID</th>
-              <th>Title</th>
+              <th>Issue</th>
               <th>Category</th>
               <th>Student</th>
               <th>Room</th>
               <th>Status</th>
               <th>Worker</th>
-              <th>Proof</th>
+              <th>Proof photo</th>
               <th>Created</th>
               <th>Assign</th>
-              <th>Update Status</th>
+              <th>Update status</th>
             </tr>
           </thead>
           <tbody>

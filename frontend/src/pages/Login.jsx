@@ -28,7 +28,7 @@ export default function Login() {
       login(token, user);
       navigate(roleRedirect[user.role] || "/");
     } catch (err) {
-      setError(err.response?.data?.error || "Login failed");
+      setError(err.response?.data?.error || "Couldn’t sign in. Try again.");
     } finally {
       setSubmitting(false);
     }
@@ -37,21 +37,23 @@ export default function Login() {
   return (
     <div className="public-page">
       <main className="card auth-card">
-        <h2>Login</h2>
+        <h2>Sign in</h2>
         <form onSubmit={handleSubmit}>
           <div>
-            <label>Email</label>
+            <label htmlFor="login-email">Email address</label>
             <input
               type="email"
+              id="login-email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>
           <div>
-            <label>Password</label>
+            <label htmlFor="login-password">Password</label>
             <input
               type="password"
+              id="login-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -59,7 +61,7 @@ export default function Login() {
           </div>
           {error && <p className="error-text">{error}</p>}
           <button type="submit" disabled={submitting}>
-            {submitting ? "Logging in..." : "Login"}
+            {submitting ? "Signing in…" : "Sign in"}
           </button>
         </form>
       </main>

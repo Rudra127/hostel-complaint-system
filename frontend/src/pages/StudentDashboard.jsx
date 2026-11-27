@@ -24,7 +24,7 @@ export default function StudentDashboard() {
       const res = await api.get("/complaints/mine");
       setComplaints(res.data);
     } catch (err) {
-      setListError(err.response?.data?.error || "Failed to load complaints");
+      setListError(err.response?.data?.error || "Couldn’t load your complaints.");
     } finally {
       setLoadingList(false);
     }
@@ -64,9 +64,9 @@ export default function StudentDashboard() {
         const mapped = {};
         details.forEach((d) => (mapped[d.field] = d.message));
         setFieldErrors(mapped);
-        setSubmitError("Please fix the errors below.");
+        setSubmitError("Check the highlighted fields.");
       } else {
-        setSubmitError(err.response?.data?.error || "Failed to submit complaint");
+        setSubmitError(err.response?.data?.error || "Couldn’t send your complaint. Try again.");
       }
     } finally {
       setSubmitting(false);
@@ -77,17 +77,17 @@ export default function StudentDashboard() {
     <div className="page student-page">
       <div className="header-row">
         <div>
-          <h2>Student Dashboard</h2>
-          <p>Welcome, {user.name} (Room {user.roomNo || "—"})</p>
+          <h2>My hostel complaints</h2>
+          <p>Signed in as {user.name}</p>
         </div>
         <div className="header-actions">
-          <Link to="/profile">My Profile</Link>
-          <button onClick={logout}>Logout</button>
+          <Link to="/profile">Profile</Link>
+          <button onClick={logout}>Log out</button>
         </div>
       </div>
 
       <div className="card">
-        <h3>Submit a Complaint</h3>
+        <h3>Report an issue</h3>
         <form onSubmit={handleSubmit}>
           <div>
             <label>Category</label>
@@ -99,14 +99,14 @@ export default function StudentDashboard() {
           </div>
 
           <div>
-            <label>Title</label>
+            <label>Issue title</label>
             <input name="title" value={form.title} onChange={handleChange} required />
             <div className="field-hint">3–150 characters</div>
             {fieldErrors.title && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.title}</p>}
           </div>
 
           <div>
-            <label>Description</label>
+            <label>What needs fixing?</label>
             <textarea name="description" value={form.description} onChange={handleChange} required />
             <div className="field-hint">
               At least 10 characters (currently {form.description.length})
@@ -121,16 +121,16 @@ export default function StudentDashboard() {
 
           {submitError && <p className="error-text">{submitError}</p>}
           <button type="submit" disabled={submitting}>
-            {submitting ? "Submitting..." : "Submit Complaint"}
+            {submitting ? "Sending…" : "Send complaint"}
           </button>
         </form>
       </div>
 
       <div className="card">
-        <h3>My Complaints</h3>
+        <h3>Your reports</h3>
         {loadingList && <p>Loading...</p>}
         {listError && <p className="error-text">{listError}</p>}
-        {!loadingList && complaints.length === 0 && <p>No complaints yet.</p>}
+        {!loadingList && complaints.length === 0 && <p>Your submitted complaints will appear here.</p>}
         <ul className="complaint-list">
           {complaints.map((c) => (
             <li key={c.id}>

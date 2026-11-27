@@ -26,7 +26,7 @@ export default function Profile() {
         roomNo: res.data.roomNo || "",
       });
     } catch (err) {
-      setError(err.response?.data?.error || "Failed to load profile");
+      setError(err.response?.data?.error || "Couldn’t load your profile.");
     } finally {
       setLoading(false);
     }
@@ -56,9 +56,9 @@ export default function Profile() {
         const mapped = {};
         details.forEach((d) => (mapped[d.field] = d.message));
         setFieldErrors(mapped);
-        setSaveError("Please fix the errors below.");
+        setSaveError("Check the highlighted fields.");
       } else {
-        setSaveError(err.response?.data?.error || "Failed to update profile");
+        setSaveError(err.response?.data?.error || "Couldn’t save your changes. Try again.");
       }
     } finally {
       setSaving(false);
@@ -71,10 +71,10 @@ export default function Profile() {
   return (
     <div className="page profile-page">
       <div className="header-row">
-        <h2>My Profile</h2>
+        <h2>My profile</h2>
         <div className="header-actions">
-          <Link to="/student">← Back to dashboard</Link>
-          <button onClick={logout}>Logout</button>
+          <Link to="/student">← Back to complaints</Link>
+          <button onClick={logout}>Log out</button>
         </div>
       </div>
 
@@ -89,21 +89,21 @@ export default function Profile() {
             {fieldErrors.name && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.name}</p>}
           </div>
           <div>
-            <label>Phone</label>
+            <label>Phone number</label>
             <input name="phone" value={form.phone} onChange={handleChange} />
             <div className="field-hint">10 digits, no spaces or symbols</div>
             {fieldErrors.phone && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.phone}</p>}
           </div>
           <div>
-            <label>Room No</label>
+            <label>Room number</label>
             <input name="roomNo" value={form.roomNo} onChange={handleChange} />
             <div className="field-hint">One letter + 3 digits, e.g. A303</div>
             {fieldErrors.roomNo && <p className="error-text" style={{ margin: "0.2rem 0" }}>{fieldErrors.roomNo}</p>}
           </div>
           {saveError && <p className="error-text">{saveError}</p>}
-          {saveSuccess && <p className="success-text">Profile updated.</p>}
+          {saveSuccess && <p className="success-text">Changes saved.</p>}
           <button type="submit" disabled={saving}>
-            {saving ? "Saving..." : "Save Changes"}
+            {saving ? "Saving…" : "Save changes"}
           </button>
         </form>
       </div>

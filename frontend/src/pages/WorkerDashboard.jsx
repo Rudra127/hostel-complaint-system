@@ -36,7 +36,7 @@ export default function WorkerDashboard() {
       setComplaints(newComplaints);
       setError("");
     } catch (err) {
-      setError(err.response?.data?.error || "Failed to load complaints");
+      setError(err.response?.data?.error || "Couldn’t load your assignments.");
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ export default function WorkerDashboard() {
     setActionError("");
     const file = proofFiles[complaintId];
     if (!file) {
-      setActionError("Please attach a proof photo before marking complete");
+      setActionError("Add a photo of the completed work before sending it for review.");
       return;
     }
 
@@ -69,7 +69,7 @@ export default function WorkerDashboard() {
       });
       loadComplaints();
     } catch (err) {
-      setActionError(err.response?.data?.error || "Failed to mark complete");
+      setActionError(err.response?.data?.error || "Couldn’t send this job for review.");
     }
   }
 
@@ -83,18 +83,18 @@ export default function WorkerDashboard() {
 
       <div className="header-row">
         <div>
-          <h2>Worker Dashboard</h2>
-          <p>Welcome, {user.name}</p>
+          <h2>My work queue</h2>
+          <p>Signed in as {user.name}</p>
         </div>
-        <button onClick={logout}>Logout</button>
+        <button onClick={logout}>Log out</button>
       </div>
 
       <div className="card">
-        <h3>Assigned Complaints</h3>
+        <h3>Assigned jobs</h3>
         {loading && <p>Loading...</p>}
         {error && <p className="error-text">{error}</p>}
         {actionError && <p className="error-text">{actionError}</p>}
-        {!loading && complaints.length === 0 && <p>No complaints assigned to you.</p>}
+        {!loading && complaints.length === 0 && <p>You have no assigned jobs yet.</p>}
 
         <ul className="complaint-list">
           {complaints.map((c) => (
@@ -123,7 +123,7 @@ export default function WorkerDashboard() {
 
               {c.status === "AWAITING_APPROVAL" && (
                 <p className="approval-note">
-                  Waiting for admin approval — proof photo submitted.
+                  Photo submitted. Waiting for approval.
                 </p>
               )}
 
@@ -135,7 +135,7 @@ export default function WorkerDashboard() {
                     onChange={(e) => handleFileChange(c.id, e.target.files[0])}
                   />
                   <button onClick={() => handleComplete(c.id)}>
-                    Mark Completed
+                    Send for review
                   </button>
                 </div>
               )}

@@ -122,7 +122,7 @@ img { max-inline-size: 100%; }
 .public-page::after {
   content: "";
   position: absolute;
-  grid-area: 1 / 1;
+  grid-area: 1 / 1 / 2 / 2;
   inset: 32% 24% 11% 17%;
   pointer-events: none;
   border: 1px solid #ecf1c1a0;
@@ -146,7 +146,7 @@ img { max-inline-size: 100%; }
 .auth-card > p { margin-top: 1.25rem; }
 
 .home-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
-.home-page::before, .home-page::after { grid-column: 2; }
+.home-page::before, .home-page::after { grid-column: 2 / 3; }
 
 .home-page > .home-card {
   grid-column: 1;
@@ -366,7 +366,7 @@ td select, td button { min-height: 2.25rem; padding: .34rem .45rem; font-size: .
 @media (max-width: 760px) {
   .public-page, .home-page { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   .public-page::before { grid-area: 1 / 1; min-height: 10.5rem; }
-  .public-page::after { grid-area: 1 / 1; inset: 26% 32% 12% 32%; }
+  .public-page::after { grid-area: 1 / 1 / 2 / 2; inset: 26% 32% 12% 32%; }
   .public-page > main, .home-page > .home-card { grid-area: 2 / 1; }
   .home-card h1 { max-width: 15ch; }
   .home-page { align-content: center; }

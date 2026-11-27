@@ -22,11 +22,11 @@ function Home() {
   return (
     <div className="public-page home-page">
       <main className="card home-card">
-        <h1>Smart Hostel Complaint Management System</h1>
-        <p>Report hostel issues online, track resolution status, and get things fixed faster.</p>
+        <h1>Get hostel issues fixed.</h1>
+        <p>Report a problem in your hostel and follow its progress until it’s resolved.</p>
         <div className="home-actions">
-          <Link to="/login" className="button">Login</Link>
-          <Link to="/register" className="button button-secondary">Register</Link>
+          <Link to="/login" className="button">Sign in</Link>
+          <Link to="/register" className="button button-secondary">Create student account</Link>
         </div>
       </main>
     </div>
